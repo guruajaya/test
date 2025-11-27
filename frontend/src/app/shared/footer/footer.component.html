@@ -1,0 +1,10 @@
+<footer class="footer">
+  @for (footerItem of footerItems; track footerItem) {
+    <ul>
+      <li>{{ footerItem.title }}</li>
+      @for (item of footerItem.items; track item) {
+        <li [innerHTML]="item"></li>
+      }
+    </ul>
+  }
+</footer>

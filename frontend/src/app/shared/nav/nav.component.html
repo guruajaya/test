@@ -1,0 +1,61 @@
+<header class="navbar">
+  <div class="logo">Exclusive</div>
+  <nav class="nav-links">
+    <a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a href="#">About</a>
+    <a routerLink="/auth/signup" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Sign Up</a>
+    <a href="#">Contact</a>
+  </nav>
+  <div class="searchSection">
+    <div class="serach-container">
+      <input type="text" placeholder="What are you looking for?" #search>
+      <i class="fa fa-search"></i>
+    </div>
+    @if(showIcons){
+    <div class="icons">
+      <div class="mob-icons" (click)="goToCompoent('addtoCart')"><i class="fa fa-cart-shopping"></i>
+        @if(cartCount()){
+        <span class="cartcount">{{cartCount()}}</span>
+        }
+      </div>
+
+      <div class="mob-icons" (click)="goToCompoent('wishlist')">
+        <i class="fa fa-heart"></i>
+        @if(wishListCount()){
+        <span class="cartcount">{{wishListCount()}}</span>
+        }
+      </div>
+
+      @if(loggedUser){
+      <div (click)="toggleuserMenu()" class="mob-icons">
+        <i class="fa fa-user"></i>
+      </div>
+      }
+      <div><i class="fa fa-bars show-icon" (click)="toggleMenu()"></i></div>
+    </div>
+    }
+
+    <div class="user-menu" *ngIf="userdropdown">
+      <ul>
+        <li>Manage My Account</li>
+        <li>My Order</li>
+        <li>My Cancellations</li>
+        <li>My Review</li>
+        <li (click)="logout()">My logout</li>
+      </ul>
+    </div>
+
+  </div>
+</header>
+@if(isVisible){
+<div class="mob-nav-links">
+  <ul>
+    <li href="#">Home</li>
+    <li href="#">About</li>
+    <li href="#">Sign Up</li>
+    <li href="#">Contact</li>
+  </ul>
+</div>
+}
+
+<router-outlet></router-outlet>

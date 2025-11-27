@@ -1,0 +1,23 @@
+<div class="product-card">
+    <div class="product-card-img">
+        @if(context !== 'best-selling'){
+            <button class="btn-sm btn-danger">-35</button>
+        }        
+        <div class="product-card-img justify-center" [ngClass]="{ 'flex-grow': context === 'best-selling' }">
+            <img [src]="item.image" alt="Product 4" height="150px" width="150px">
+        </div>
+        <div>
+            <button class="btn-circle bg-paper" (click)="wishListProduct(item.id)"><i class="fa fa-heart"></i></button>
+            <div class="btn-circle bg-paper"><i class="fa fa-eye"></i></div>
+        </div>
+        <button class="add-to-cart-btn" (click)="addToCart(item.id)">Add to cart</button>                   
+    </div>
+     
+    <div class="product-info">
+        <h3>{{item.category | titlecase}}</h3>
+        <p>${{item.price}}</p>
+        @for(star of getStars(item.rating.rate); track star){
+        <ng-container><i class="fa fa-star yellow-text"></i></ng-container>
+        }
+    </div>  
+</div>

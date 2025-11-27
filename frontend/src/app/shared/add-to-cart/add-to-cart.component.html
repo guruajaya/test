@@ -1,0 +1,28 @@
+<div class="wishlist-container">
+<div class="grid-container addto-list-card">
+    <div>Product</div>
+    <div>Price</div>
+    <div>Quantity</div>
+    <div>Subtotal</div>
+</div>
+@for(item of addToCartSelectItem; track item.id; let i = $index){
+<div class="grid-container addto-list-card">    
+    <div class="addto-card-title">
+        <button (click)="deleteCartItem(i)"><i class="fa fa-times" aria-hidden="true"></i></button>
+        <img [src]="item.image" alt="cat images" width="20%">
+        <div class="item-title">{{item.title}}</div>        
+    </div>
+    <div>{{item.price}}</div>
+    
+    <select (change)="onSelectChange($event, item.id)">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+    </select>
+<div>{{getTotal(item)}}</div>
+</div>
+
+}
+
+</div>

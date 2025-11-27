@@ -1,0 +1,63 @@
+<!-- <ng-container *ngIf="defultTemplate" [ngTemplateOutlet]="defultTemplate"></ng-container> -->
+
+
+    <div class="container">
+        <div class="account-section bg-blue">
+            <img src="../../assets/bag.png" width="40%">
+        </div>
+        <div class="account-section" *ngIf="activeForm === 'signup'">
+            <div class="signup-form">
+                <h2>Create an account</h2>
+                <p>Enter your details below</p>
+                <form [formGroup]="resisterForm" (ngSubmit)="onSubmit()">
+                    <div class="input-group">
+                        <input type="text" formControlName="name" placeholder="Name">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" formControlName="email" placeholder="Email or Phone Number">
+                    </div>
+                    <div class="input-group">
+                        <input type="password" formControlName="password" placeholder="Password">
+                    </div>
+                    <button type="submit" class="btn-create">Create Account</button>                    
+                    <div class="google-signup">
+                        <button type="button" class="btn-google">
+                            <i class="fa fa-google"></i>
+                            Sign up with Google
+                        </button>
+                    </div>
+                    <p class="login-link">Already have an account ? <a (click)="loginToggle('login')">Login</a></p>
+                </form>
+            </div>
+        </div>
+         <div class="account-section" *ngIf="activeForm === 'login'">
+            <div class="signup-form">
+                <h2>Log in to Exclusive</h2>
+                <p>Enter your details below</p>
+                <form [formGroup]="loginForm" (ngSubmit)="userLogin()">
+                    <div class="input-group">
+                        <input type="text" formControlName="email" placeholder="Email or Phone Number">
+                    </div>
+                    <div class="input-group">
+                        <input type="password" formControlName="password" placeholder="Password">
+                    </div>
+                    <button type="submit" class="btn-create">Log In</button>
+                    <div class="google-signup">
+                        <button type="button" class="btn-google">
+                            <i class="fa fa-google"></i>
+                            Sign up with Google
+                        </button>
+                    </div>
+                    <p class="login-link">Don't have an account ? <a (click)="loginToggle('signup')">Sign Up</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="container" *ngIf="activeForm === 'login'">
+        <div class="account-section bg-blue">
+            <img src="../../assets/bag.png" width="40%">
+        </div>
+       
+
+    </div> -->

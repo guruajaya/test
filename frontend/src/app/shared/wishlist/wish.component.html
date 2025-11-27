@@ -1,0 +1,29 @@
+<div class="wishlist-container">    
+    <div class="product-tag">    
+    <div class="today-text">Wish List <span>({{wishListitems.length}})</span></div>
+    <button class="btn-border">Move all to Blog</button>  
+  </div>
+   
+    <div class="category-grid">
+    @if(wishListitems.length > 0){
+    @for(item of wishListitems; track item.id; let i = $index){
+    <div class="product-card">
+        <div class="product-card-img">
+            <button class="btn-sm btn-danger">-35</button>
+            <div class="product-card-img justify-center">
+                <img [src]="item.image" alt="Product 4" height="150px" width="150px">
+            </div>
+            <div>
+                <div class="btn-circle bg-paper" (click)="removeItem(i)"><i class="fa fa-trash"></i></div>
+            </div>
+            <button class="add-to-cart-btn" (click)="addtocart(item)"><i class="fa fa-cart-plus"></i>Add to cart</button>
+        </div>
+        <div class="product-info">
+            <h3>{{item.category | titlecase}}</h3>
+            <p>${{item.price}}</p>
+        </div>
+    </div>
+      }}
+    </div>
+</div>
+ 

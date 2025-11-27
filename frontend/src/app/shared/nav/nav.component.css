@@ -1,0 +1,145 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 5%;
+    background: #fff;
+    border-bottom: solid 1px #dddd;
+    position: relative;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    a{
+        text-decoration: none;
+        color:#000;        
+    }
+}
+
+.serach-container {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.serach-container input {
+    border: none;
+    outline: none;
+    padding: 5px;
+    width: 200px;
+}
+
+.serach-container i {
+    color: #666;
+    margin-left: 8px;
+}
+
+.icons {
+    display: flex;
+    gap: 15px;
+    font-size: 1.2rem;
+    color: #333;
+    cursor: pointer;
+}
+ .user-menu{
+   position: absolute;
+    right: 63px;
+    background: linear-gradient(to bottom, #8f6a6a, #9888a1);
+    color: #fff;
+    top: 55px;
+}
+.user-menu ul li{
+    list-style: none;
+    display: block;
+    padding: 0 3px;
+    font-size: 14px;
+    cursor: pointer;    
+    padding: 4px 14px;
+    line-height: 2;
+    cursor: pointer;
+}
+
+.searchSection {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.show-icon{
+    display: none;
+}
+.mob-nav-links{
+    position: absolute;
+    z-index: 9999;
+    right: 0;
+    background: #fff;
+    ul li{
+        list-style: none;
+        font-size: 16px;
+        padding: 8px 20px;
+    }
+}
+.cartcount{
+   position: relative;
+    background-color: red;
+    padding: 4px 6px;
+    border-radius: 50%;
+    font-size: 8px;
+    color: #fff;
+    top: -17px;
+    left: -15px;
+}
+
+@media only screen and (max-width: 768px) { 
+.nav-links {
+    display: flex;
+    gap: 12px;
+    display: none;
+}
+    .serach-container input {
+        width: 150px;
+    }
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .show-icon{        
+        display: block;
+        margin-right: 10px;
+        position: absolute;
+        right: 0;
+        top:26px
+    }
+    .banner-text{
+        display: none !important;
+    }    
+    .cartcount{
+       padding: 4px 5px !important;
+        top: -43px;
+        left: 6px;
+        right: 0 !important;
+    }
+    .searchSection{
+        align-items: baseline !important;
+    }
+    .user-menu {
+    position: absolute;
+    right:0px;
+    background: linear-gradient(to bottom, #8f6a6a, #9888a1);
+    color: #fff;
+    top: 100px;
+}
+.mob-nav-links[_ngcontent-ng-c2953660085] {   
+    width: 100%;
+    text-align: right;
+}
+     
+}

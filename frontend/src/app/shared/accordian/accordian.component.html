@@ -1,0 +1,17 @@
+<div class="accordion">
+    @for (item of accordionItems; track item; let i=$index) {
+    <div class="accordion-item">
+        <button (click)="toggleAcoodian(item)">
+            {{ item.title }}
+            @if(i == 0 || i==1){
+            <i Class="fa fa-chevron-right" style="float:right;font-size: 12px;"></i>
+            }
+        </button>
+        @if (activeIndex === item) {
+        <div class="accordion-content">
+            {{ item.content }}
+        </div>
+        }
+    </div>
+    }
+</div>

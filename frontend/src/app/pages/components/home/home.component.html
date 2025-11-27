@@ -1,0 +1,148 @@
+<!-- <app-nav (searchList)="searchItem($event)"></app-nav> -->
+<section class="banner">
+  <div class="banner-text">
+    <app-accordian></app-accordian>    
+  </div>
+  <div class="product-banner">
+    <!-- <app-swipe-slider></app-swipe-slider> -->
+    <h1>Super Flash Sale 50% Off</h1>
+  </div>
+</section>
+<section class="products">
+  <div class="product-tag">
+    <div class="red-rectangle"></div>
+    <div class="today-text">Today's</div>
+  </div>
+  <div class="calendar">
+    <h2>Flash Sales</h2>
+    <ul style="flex-grow:2">
+      @for(unit of timesUnit; track $index){
+      <li>
+        <div>{{unit.lable}}</div>
+        <div>
+          <h2>{{unit.value}}</h2>
+        </div>
+      </li>
+      @if( $index < timesUnit.length -1){ <li>
+        <h2 class="text-danger">:</h2>
+        </li>
+        }
+        }
+        <li>
+    </ul>
+    <div><button class="btn-circle bg-secondary"><i class="fa fa-arrow-left"></i></button>
+      <button class="btn-circle bg-secondary"><i class="fa fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <div class="product-grid mt-3">
+    @for(item of items.slice(0,4); track $index){
+    <app-card [item]="item" context="flash-sales"></app-card>
+    }
+  </div>
+  <div class="d-flex justify-center mt-4">
+    <button class="btn-lg bg-danger">View All Products</button>
+  </div>
+  <hr class="mb-5 mt-5">
+</section>
+
+<section class="categories">
+  <div class="product-tag">
+    <div class="red-rectangle"></div>
+    <div class="today-text">Categories</div>
+  </div>
+  <div class="d-flex space-between mb-3">
+    <h2>Browse By Category</h2>
+    <div><button class="btn-circle bg-secondary"><i class="fa fa-arrow-left"></i></button>
+      <button class="btn-circle bg-secondary"><i class="fa fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <div class="category-grid">
+    @for(categoriesItem of categoriesItem; track $index){
+    <div class="category-card">
+      <h2><i [ngClass]="['fa', categoriesItem.icon]"></i></h2>
+      <div>{{categoriesItem.label}}</div>
+    </div>
+    }
+  </div>
+</section>
+
+<section class="best-selling">
+  <div class="product-tag">
+    <div class="red-rectangle"></div>
+    <div class="today-text">This Month's</div>
+  </div>
+  <div class="d-flex space-between mb-3">
+    <h2>Best Selling Products</h2>
+    <button class="btn-lg bg-danger">View All</button>
+  </div>
+
+  <div class="product-grid">
+     @for(item of items.slice(0,4); track $index){
+    <app-card [item]="item" context="best-selling"></app-card>
+    }
+  </div>
+</section>
+
+<section class="exclusive-section">
+  <div class="exclusive">
+    <div class="exclusive-area">    
+      <h3 class="text-green">Exclusive</h3>
+      <h1 class="text-paper">Enhance Your <br>Music Experience</h1>
+      <div class="d-flex mt-3">
+        <ul>
+          @for(unit of timesUnit; track $index){
+          <li>
+            <button class="btn-circle">
+              <h3>{{unit.value}}</h3>
+              <div style="font-size: 9px;">{{unit.lable}}</div>
+            </button>
+          </li>
+          }
+        </ul>
+      </div>
+      <button class="btn-lg bg-green mt-3">Buy Now</button>      
+    </div>
+    <div>
+      <img src="../../assets/bag.png" alt="tshirt-2" width="50%" />
+    </div>
+  </div>
+</section>
+
+<section class="products">
+  <div class="product-tag">
+    <div class="red-rectangle"></div>
+    <div class="today-text">Our Products</div>
+  </div>
+  <div class="d-flex space-between mb-3">
+    <h2>Explore Our Products</h2>
+    <div><button class="btn-circle bg-secondary"><i class="fa fa-arrow-left"></i></button>
+      <button class="btn-circle bg-secondary"><i class="fa fa-arrow-right"></i></button>
+    </div>
+  </div>
+  <div class="product-explore-grid">
+    @for(item of exploreProducts.slice(0,8); track $index){
+    <app-card [item]="item" context="explore-products"></app-card>
+    }
+  </div>
+  <div class="d-flex justify-center mt-4">
+    <button class="btn-lg bg-danger">View All Products</button>
+  </div>
+</section>
+<section class="products">
+  <div class="product-tag">
+    <div class="red-rectangle"></div>
+    <div class="today-text">Featured</div>
+  </div>
+  <div class="d-flex space-between mb-3">
+    <h2>New Arrival</h2>
+  </div>
+  <div class="product-grid">
+    <app-newarrival></app-newarrival>
+  </div>
+</section>
+
+
+
+
